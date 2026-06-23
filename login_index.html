@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Password Manager | Login </title>
+	<link rel="shortcut icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles/loginstyles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <form action="/login-endpoint" method="POST">
+        <div class="login-container">
+            <h3> username</h3>
+            <input type="text" id="username" required placeholder="Enter username">
+            <h3>password</h3>
+            <input type="password" id="password" required placeholder="Enter password">
+            <button id="login-button">Login</button>
+        </div>
+        </form>
+    </div>
+</body>

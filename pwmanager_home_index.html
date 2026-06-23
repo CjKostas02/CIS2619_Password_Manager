@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Password Manager | Home Page </title>
+	<link rel="shortcut icon" href="images/favicon.png">
+    <link rel="stylesheet" href="styles/homepagestyles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Password Manager Home</h1>
+<div class="search-container">
+  <form action="/search" method="GET">
+    <input type="search" id="site-search" name="q" 
+      placeholder="Type here to search by category or notes..." 
+      aria-label="Search through site content"
+      required>
+    <button type="submit">Search</button>
+  </form>
+</div>
+        <h3>Create New Entry</h3>
+        <form class="add" action="/add" method="POST">
+            <label>Website Name:</label>
+            <input type="text" id="website_name" name="website_name" required placeholder="Enter website name">
+            <label>Website Url:</label>
+            <input type="text" id="website_url" name="website_url" placeholder="Enter website url">
+            <label>Username:</label>
+            <input type="text" id="username" name="username_on_site" required placeholder="Enter username">
+            <label>Password:</label>
+            <input type="password" id="password" name="password_on_site" required placeholder="Enter password">
+            <label>Notes:</label>
+            <input type="text" id="Category" name="notes" placeholder="Enter filter category or notes">
+            <button type="submit" id="add-button">Add</button>
+        </form>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="notification-banner {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+        <h3>Entries</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Website</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    {% if passwords %}
+
+                        {% for password in passwords %}
+
+                        <!-- Main Data Row -->
+                        <tr>
+
+                            <td>{{ password.website_name }}</td>
+
+                            <td>
+
+                                <button
+                                    type="button"
+                                    class="view-btn"
+                                    onclick="toggleDetails('{{ password.password_id }}')">
+                                    View
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="edit-btn"
+                                    onclick="toggleEdit('{{ password.password_id }}')">
+                                    Edit
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Hidden View Row -->
+                        <tr
+                            id="details-{{ password.password_id }}"
+                            class="details-row"
+                            style="display:none;">
+
+                            <td colspan="2">
+
+                                <strong>Website Name:</strong>
+                                {{ password.website_name }}
+
+                                <br><br>
+
+                                <strong>Website URL:</strong>
+                                {{ password.website_url }}
+
+                                <br><br>
+
+                                <strong>Username:</strong>
+                                {{ password.username_on_site }}
+
+                                <br><br>
+
+                                <strong>Password:</strong>
+                                {{ password.password_on_site }}
+
+                                <br><br>
+
+                                <strong>Notes:</strong>
+                                {{ password.notes }}
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Hidden Edit Row -->
+                        <tr
+                            id="edit-{{ password.password_id }}"
+                            class="edit-row"
+                            style="display:none;">
+
+                            <td colspan="2">
+
+                                <form
+                                    action="/update/{{ password.password_id }}"
+                                    method="POST">
+
+                                    <label>Website Name:</label>
+                                    <input
+                                        type="text"
+                                        name="website_name"
+                                        value="{{ password.website_name }}">
+
+                                    <br><br>
+
+                                    <label>Website URL:</label>
+                                    <input
+                                        type="text"
+                                        name="website_url"
+                                        value="{{ password.website_url }}">
+
+                                    <br><br>
+
+                                    <label>Username:</label>
+                                    <input
+                                        type="text"
+                                        name="username_on_site"
+                                        value="{{ password.username_on_site }}">
+
+                                    <br><br>
+
+                                    <label>Password:</label>
+                                    <input
+                                        type="text"
+                                        name="password_on_site"
+                                        value="{{ password.password_on_site }}">
+
+                                    <br><br>
+
+                                    <label>Notes:</label>
+                                    <textarea
+                                        name="notes">{{ password.notes }}</textarea>
+
+                                    <br><br>
+
+                                    <button
+                                        type="submit"
+                                        class="save-btn">
+                                        Save Changes
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="2">
+
+                                No matching entries found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+
+            </table>
+    </div>
+<script>
+
+function toggleDetails(passwordId) {
+
+    const detailsRow =
+        document.getElementById(
+            "details-" + passwordId
+        );
+
+    const editRow =
+        document.getElementById(
+            "edit-" + passwordId
+        );
+
+    /* Close edit section */
+    editRow.style.display = "none";
+
+    /* Toggle view section */
+    if (detailsRow.style.display === "none") {
+        detailsRow.style.display = "table-row";
+    } else {
+        detailsRow.style.display = "none";
+    }
+
+}
+
+function toggleEdit(passwordId) {
+
+    const editRow =
+        document.getElementById(
+            "edit-" + passwordId
+        );
+
+    const detailsRow =
+        document.getElementById(
+            "details-" + passwordId
+        );
+
+    /* Close view section */
+    detailsRow.style.display = "none";
+
+    /* Toggle edit section */
+    if (editRow.style.display === "none") {
+        editRow.style.display = "table-row";
+    } else {
+        editRow.style.display = "none";
+    }
+
+}
+
+</script>
+<script>
+
+window.addEventListener("load", function() {
+
+    const banners =
+        document.querySelectorAll(
+            ".notification-banner"
+        );
+
+    banners.forEach(function(banner) {
+
+        setTimeout(function() {
+
+            banner.style.display = "none";
+
+        }, 5000);
+
+    });
+
+});
+
+</script>
+</body>
