@@ -4,6 +4,7 @@ class User:
     username = ""
     password = ""
 
+    # Constructor
     def __init__(self, userid, name, username, password):
         self.userID = userid
         self.name = name
@@ -14,13 +15,23 @@ class Login:
     form = ""
     fields = ""
 
-    def validateOnSubmit(self):
-        print("validateOnSubmit")
-
+    # Constructor
     def __init__(self, form, fields):
         self.form = form
         self.fields = fields
         self.validateOnSubmit()
+
+    def validateOnSubmit(self):
+        print("validateOnSubmit")
+
+    def validateFields(self):
+        print("validateFields")
+
+    def hashPassword(self):
+        hash = ""
+
+        return hash
+
 
 class Password:
     userID = 0
@@ -29,6 +40,7 @@ class Password:
     username = ""
     password = ""
 
+    # Constructor
     def __init__(self, userID, passwordID, website, username, password):
         self.userID = userID
         self.passwordID = passwordID
@@ -54,11 +66,8 @@ class Password:
     def updatePassword(self, password):
         print("updatePassword")
 
+    def addPassword(self, website, username, password):
+        print("addPassword")
 
-def test():
-    print("test")
-    return 1
-
-
-
-print(test())
+    def removePassword(self, passwordID):
+        print("removePassword")
