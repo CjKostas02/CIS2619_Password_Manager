@@ -1,3 +1,6 @@
+from operator import truediv
+
+
 class User:
     userID = 0
     name = ""
@@ -24,10 +27,39 @@ class Login:
     def validateOnSubmit(self):
         print("validateOnSubmit")
 
-    def validateFields(self):
-        print("validateFields")
+    def validateFields(self, field):
+        characters = "~`!@#$%^&*()_-+={[}]|\\:;\"\'<,>.?/"
+        numbers = "0123456789"
 
-    def hashPassword(self):
+        # validate password length
+        validLength = False
+
+        if len(field) >= 8:
+            validLength = True
+
+        # check for characters in the password
+        hasCharacters = False
+
+        for character in characters:
+            if character in field:
+                hasCharacters = True
+
+        # check for numbers in the password
+        hasNumbers = False
+
+        for number in numbers:
+            if number in field:
+                hasNumbers = True
+
+
+        if validLength and hasCharacters and hasNumbers:
+            return True
+
+        else:
+            return False
+
+
+    def hashPassword(self, password):
         hash = ""
 
         return hash
@@ -71,3 +103,4 @@ class Password:
 
     def removePassword(self, passwordID):
         print("removePassword")
+
